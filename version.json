@@ -1,0 +1,26 @@
+{
+  "version": "2026.12.23.2",
+  "notes": "柔和介面＋自動抓台服現價＋自動更新",
+  "files": [
+    "main.py",
+    "core.py",
+    "prices.py",
+    "updater.py",
+    "theme.py",
+    "settings.py",
+    "tray.py",
+    "rift.py",
+    "recipes.py",
+    "recipes.json",
+    "timer_core.py",
+    "ui_calculator.py",
+    "ui_rift.py",
+    "ui_recipes.py",
+    "ui_timer.py",
+    "run.bat",
+    "build_exe.bat",
+    "create_shortcut.bat",
+    "黑沙小幫手.vbs",
+    "README.md"
+  ]
+}
