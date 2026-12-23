@@ -76,3 +76,29 @@ def apply_theme(root: tk.Tk, dark: bool = True) -> None:
     style.map("TNotebook.Tab", background=[("selected", c["tab_selected"])])
     style.configure("TProgressbar", background=c["accent"],
                     troughcolor=c["field"], bordercolor=c["border"])
+
+
+ROW_COLORS = {
+    True: {  # 黑色版
+        "even": ("#23272F", "#E8E6E1"), "odd": ("#2A2D33", "#E8E6E1"),
+        "cooking": ("#23272F", "#E8E6E1"), "alchemy": ("#2A2733", "#EDE9FE"),
+        "processing": ("#22302A", "#DCFCE7"),
+        "up": ("#4A2626", "#FECACA"), "soon": ("#453A1E", "#FFE9A8"),
+        "wait": ("#23272F", "#E8E6E1"),
+    },
+    False: {  # 亮色版
+        "even": ("#FFFFFF", "#3B2F1E"), "odd": ("#FFF3D6", "#3B2F1E"),
+        "cooking": ("#FFFFFF", "#3B2F1E"), "alchemy": ("#EDE9FE", "#3B2F1E"),
+        "processing": ("#DCFCE7", "#3B2F1E"),
+        "up": ("#FECACA", "#7F1D1D"), "soon": ("#FFE9A8", "#7C2D12"),
+        "wait": ("#FFFFFF", "#3B2F1E"),
+    },
+}
+
+
+def apply_row_colors(tree, dark: bool, tags) -> None:
+    """讓表格列顏色跟著主題走，整體一體。"""
+    colors = ROW_COLORS[bool(dark)]
+    for tag in tags:
+        bg, fg = colors[tag]
+        tree.tag_configure(tag, background=bg, foreground=fg)

@@ -14,7 +14,7 @@ import os
 import sys
 import urllib.request
 
-VERSION = "2026.12.23.2"
+VERSION = "2026.12.23.3"
 UPDATE_URL = "https://raw.githubusercontent.com/eternal1019/bdo-helper/main/version.json"
 RAW_BASE = "https://raw.githubusercontent.com/eternal1019/bdo-helper/main/"
 

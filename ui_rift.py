@@ -11,6 +11,7 @@ from datetime import datetime, timedelta
 from tkinter import messagebox, ttk
 from typing import Callable
 
+from theme import apply_row_colors
 from rift import BOSSES, due_reminders, format_remaining, status as rift_status
 
 APP_NAME = "黑沙小幫手"
@@ -45,9 +46,6 @@ class RiftTab(ttk.Frame):
         ):
             self.tree.heading(col, text=label)
             self.tree.column(col, width=width, anchor="center")
-        self.tree.tag_configure("up", background="#4A2626", foreground="#FECACA")
-        self.tree.tag_configure("soon", background="#453A1E", foreground="#FFE9A8")
-        self.tree.tag_configure("wait", background="#23272F", foreground="#E8E6E1")
         self.tree.pack(fill="x", padx=12, pady=(0, 10))
 
         row = ttk.Frame(self)
@@ -204,3 +202,7 @@ class RiftTab(ttk.Frame):
                 if not self.keep_topmost():
                     root.attributes("-topmost", False)
         self.after(30_000, self._reminder_tick)
+
+
+    def set_dark(self, dark: bool) -> None:
+        apply_row_colors(self.tree, dark, ["up", "soon", "wait"])

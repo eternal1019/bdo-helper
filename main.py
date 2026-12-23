@@ -98,7 +98,7 @@ class App:
         self.timer.load_state(data)
         self.tray_on_close_var.set(bool(data.get("tray_on_close", True)))
         self.dark_var.set(bool(data.get("dark_mode", True)))
-        apply_theme(root, dark=self.dark_var.get())
+        self._apply_dark()
         # 第一次跑：預設開啟開機自動啟動；之後以使用者的勾選為準。
         # 每次啟動都把登錄裡的路徑刷新成目前這份程式的位置：
         # 使用者下載新版解壓到別的資料夾時，開機才不會啟動到舊版，
@@ -143,8 +143,14 @@ class App:
         self.persist()
         updater.restart_app(str(Path(__file__).parent))
 
+    def _apply_dark(self) -> None:
+        dark = self.dark_var.get()
+        apply_theme(self.root, dark=dark)
+        for tab in (self.calculator, self.rift, self.recipes):
+            tab.set_dark(dark)
+
     def _toggle_theme(self) -> None:
-        apply_theme(self.root, dark=self.dark_var.get())
+        self._apply_dark()
         self.persist()
 
     # -------------------------------------------------- 系統匣 / 自動啟動

@@ -11,6 +11,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 from typing import Callable
 
+from theme import apply_row_colors
 from core import ITEMS, single_item_solutions, solve
 from prices import fetch_tw_prices
 
@@ -90,8 +91,6 @@ class CalculatorTab(ttk.Frame):
         ):
             self.tree.heading(col, text=label)
             self.tree.column(col, width=width, anchor="w" if col == "item" else "center")
-        self.tree.tag_configure("even", background="#23272F", foreground="#E8E6E1")
-        self.tree.tag_configure("odd", background="#2A2D33", foreground="#E8E6E1")
         self.tree.pack(fill="both", expand=True, padx=12, pady=(0, 8))
 
         self.compare_var = tk.StringVar()
@@ -203,3 +202,7 @@ class CalculatorTab(ttk.Frame):
                     f"{single.cash_total:,.1f} 億（比最優解貴 {diff:,.1f} 億）"
                 )
         self.compare_var.set("單一種道具比較：\n" + "\n".join(lines))
+
+
+    def set_dark(self, dark: bool) -> None:
+        apply_row_colors(self.tree, dark, ["even", "odd"])

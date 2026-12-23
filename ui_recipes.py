@@ -8,6 +8,7 @@ from __future__ import annotations
 import tkinter as tk
 from tkinter import ttk
 
+from theme import apply_row_colors
 from recipes import Recipe, categories, load_recipes, search
 
 
@@ -63,9 +64,6 @@ class RecipesTab(ttk.Frame):
         ):
             self.tree.heading(col, text=label)
             self.tree.column(col, width=width, anchor="w" if col in ("name", "ingredients") else "center")
-        self.tree.tag_configure("cooking", background="#23272F", foreground="#E8E6E1")
-        self.tree.tag_configure("alchemy", background="#2A2733", foreground="#EDE9FE")
-        self.tree.tag_configure("processing", background="#22302A", foreground="#DCFCE7")
         self.tree.pack(fill="both", expand=True, padx=12, pady=(0, 8))
         self.tree.bind("<<TreeviewSelect>>", lambda _e: self._show_detail())
 
@@ -135,3 +133,7 @@ class RecipesTab(ttk.Frame):
         if recipe.note:
             lines.append(f"備註：{recipe.note}")
         self.detail_var.set("\n".join(lines))
+
+
+    def set_dark(self, dark: bool) -> None:
+        apply_row_colors(self.tree, dark, ["cooking", "alchemy", "processing"])
