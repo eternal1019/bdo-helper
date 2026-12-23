@@ -14,7 +14,7 @@ import os
 import sys
 import urllib.request
 
-VERSION = "2026.12.23.3"
+VERSION = "2026.12.23.4"
 UPDATE_URL = "https://raw.githubusercontent.com/eternal1019/bdo-helper/main/version.json"
 RAW_BASE = "https://raw.githubusercontent.com/eternal1019/bdo-helper/main/"
 
@@ -34,7 +34,10 @@ def is_newer(remote: str, local: str = VERSION) -> bool:
 def check_for_update(url: str = UPDATE_URL, timeout: float = 8.0) -> dict | None:
     """回傳新版資訊 dict；沒有新版或檢查失敗回傳 None。"""
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "BDOHelper"})
+        import time
+
+        bust = f"{url}?t={int(time.time())}"  # 繞過 GitHub raw 的 5 分鐘快取
+        req = urllib.request.Request(bust, headers={"User-Agent": "BDOHelper"})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             info = json.loads(resp.read().decode("utf-8"))
     except Exception:
@@ -52,7 +55,9 @@ def download_and_apply(info: dict, app_dir: str) -> None:
     for rel in info["files"]:
         if rel.startswith("..") or os.path.isabs(rel):
             continue
-        url = RAW_BASE + quote(rel)
+        import time
+
+        url = RAW_BASE + quote(rel) + f"?t={int(time.time())}"
         req = urllib.request.Request(url, headers={"User-Agent": "BDOHelper"})
         with urllib.request.urlopen(req, timeout=30) as resp:
             staged.append((rel, resp.read()))
