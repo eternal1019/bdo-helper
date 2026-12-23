@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.23.4",
-  "notes": "表格顏色跟著主題走，亮色版不再出現黑底表格",
+  "version": "2026.12.23.5",
+  "notes": "右下角系統匣圖案改成專屬黑小人圖案，不再是醜醜的預設圖示",
   "files": [
     "main.py",
     "core.py",
@@ -21,6 +21,7 @@
     "build_exe.bat",
     "create_shortcut.bat",
     "黑沙小幫手.vbs",
-    "README.md"
+    "README.md",
+    "icon_data.py"
   ]
 }

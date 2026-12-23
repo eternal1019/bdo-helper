@@ -47,7 +47,9 @@ class App:
         apply_theme(root, dark=True)
         try:
             base = Path(getattr(sys, "_MEIPASS", Path(__file__).parent))
-            root.iconbitmap(default=str(base / "icon.ico"))
+            from icon_data import ensure_icon
+
+            root.iconbitmap(default=str(ensure_icon(base)))
         except Exception:
             pass
 

@@ -282,7 +282,9 @@ class TrayIcon:
         nid.uFlags = 0x00000001 | 0x00000002 | 0x00000004  # MESSAGE | ICON | TIP
         nid.uCallbackMessage = self.WM_TRAY
         # 優先用程式附的 icon.ico（金色圓盤黑小人，右下角好分辨）
-        icon_path = Path(__file__).resolve().parent / "icon.ico"
+        from icon_data import ensure_icon
+
+        icon_path = ensure_icon(Path(__file__).resolve().parent)
         if getattr(sys, "frozen", False):
             icon_path = Path(getattr(sys, "_MEIPASS", icon_path.parent)) / "icon.ico"
         user32.LoadImageW.restype = wintypes.HANDLE
